@@ -1,0 +1,41 @@
+{
+	"schemaVersion": 1,
+	"id": "calcraft",
+	"version": "${version}",
+	"name": "Calcraft",
+	"description": "Practice math while playing minecraft",
+	"authors": [
+		"AboEl5yr"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://https://github.com/AdhamMohamedKhairy/Calcraft"
+	},
+	"license": "MIT-Licence",
+	"icon": "assets/calcraft/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"net.aboelkhyr.calcraft.Calcraft"
+		],
+		"client": [
+			"net.aboelkhyr.calcraft.client.CalcraftClient"
+		],
+		"fabric-datagen": [
+			"net.aboelkhyr.calcraft.client.CalcraftDataGenerator"
+		]
+	},
+	"mixins": [
+		"calcraft.mixins.json",
+		{
+			"config": "calcraft.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
