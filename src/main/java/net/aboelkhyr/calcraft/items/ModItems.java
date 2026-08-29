@@ -19,7 +19,7 @@ public class ModItems {
     public static final Item INTEGRAL = registerItem("integral", Item::new);
     public static final Item DIFF_SWORD = registerItem("differential_sword",
             properties ->
-                    new Item(
+                    new DiffSwordItem(
                             properties.sword(ModTools.MATH,
                                     3.0F,
                                     -2.4F)));
