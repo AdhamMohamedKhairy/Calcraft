@@ -21,5 +21,7 @@ public class ModModelProvieder extends FabricModelProvider {
     @Override
     public void generateItemModels(net.minecraft.client.data.models.ItemModelGenerators itemModelGenerators) {
         itemModelGenerators.generateFlatItem(ModItems.DIFFERENTIAL, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.INTEGRAL, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.ESSENTIAL, ModelTemplates.FLAT_ITEM);
     }
 }
