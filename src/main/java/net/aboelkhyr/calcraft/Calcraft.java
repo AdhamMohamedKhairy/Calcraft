@@ -1,5 +1,6 @@
 package net.aboelkhyr.calcraft;
 
+import net.aboelkhyr.calcraft.items.ModItems;
 import net.fabricmc.api.ModInitializer;
 
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -17,6 +18,8 @@ import org.slf4j.LoggerFactory;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
+import java.util.Random;
 
 public class Calcraft implements ModInitializer {
 	public static final String MOD_ID = "calcraft";
@@ -29,14 +32,28 @@ public class Calcraft implements ModInitializer {
 
 	private final Map<ServerPlayer, Vec3> frozenpl = new HashMap<>();
 
+
+	private static final Random rand = new Random();
+
+	public static String[] op = {"+", "-", "*"};
+
     @Override
 	public void onInitialize() {
+		ModItems.registerModItems();
+
 		PayloadTypeRegistry.clientboundPlay().register(FreezePayload.TYPE, FreezePayload.CODEC);
 		ServerTickEvents.END_SERVER_TICK.register(this::onServerTick);
 
 		ServerMessageEvents.CHAT_MESSAGE.register((message, sender, params) -> {
+			String ans = message.signedContent();
+
 			if (frozen) {
-				unfreeze(server);
+				try {
+					int x = Integer.parseInt(ans);
+					if (x == sol) unfreeze(server);
+				} catch (NumberFormatException e) {
+					holdInPlace(server);
+				}
 			}
 		});
 	}
@@ -53,13 +70,29 @@ public class Calcraft implements ModInitializer {
 		}
 	}
 
+	int sol;
 	public void freeze(MinecraftServer server){
 		frozen = true;
 		frozenpl.clear();
 
+		int p = rand.nextInt(1000);
+		int q = rand.nextInt(1000);
+
+		int index = rand.nextInt(op.length);
+		String chosenOp = op[index];
+
+
+		if (Objects.equals(chosenOp, "+")){
+			sol = p + q;
+		} else if (Objects.equals(chosenOp, "-")) {
+			sol = p - q;
+		} else {
+			sol	= p * q;
+		}
+
 		for (ServerPlayer player : server.getPlayerList().getPlayers()){
 			frozenpl.put(player, player.position());
-			player.sendSystemMessage(Component.literal("§b❄ Frozen! Type in chat to unfreeze.§r"));
+			player.sendSystemMessage(Component.literal("§b❄ Frozen! " + String.valueOf(p) + chosenOp + String.valueOf(q)));
 			ServerPlayNetworking.send(player, new FreezePayload(true));
 		}
 	}
@@ -84,9 +117,15 @@ public class Calcraft implements ModInitializer {
 				continue;
 			}
 
-			player.setDeltaMovement(Vec3.ZERO);
-			if (player.position().distanceToSqr(pos) > 0.001){
-				player.teleportTo(pos.x, pos.y, pos.z);
+			Vec3 currentPos = player.position();
+			Vec3 velocity = player.getDeltaMovement();
+
+			player.setDeltaMovement(0, velocity.y, 0);
+
+			double dx = currentPos.x - pos.x;
+			double dz = currentPos.z - pos.z;
+			if ((dx * dx + dz * dz) > 0.001) {
+				player.teleportTo(pos.x, currentPos.y, pos.z);
 			}
 		}
 	}
