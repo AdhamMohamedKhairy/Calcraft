@@ -17,6 +17,12 @@ public class ModItems {
     public static final Item DIFFERENTIAL = registerItem("differential", Item::new);
     public static final Item ESSENTIAL = registerItem("essential", Item::new);
     public static final Item INTEGRAL = registerItem("integral", Item::new);
+    public static final Item DIFF_SWORD = registerItem("differential_sword",
+            properties ->
+                    new Item(
+                            properties.sword(ModTools.MATH,
+                                    3.0F,
+                                    -2.4F)));
 
     private static Item registerItem(String name, Function<Item.Properties, Item> function){
         return Registry.register(
@@ -35,6 +41,10 @@ public class ModItems {
                     output.accept(DIFFERENTIAL);
                     output.accept(ESSENTIAL);
                     output.accept(INTEGRAL);
+                });
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT)
+                .register(output -> {
+                    output.accept(DIFF_SWORD);
                 });
     }
 }

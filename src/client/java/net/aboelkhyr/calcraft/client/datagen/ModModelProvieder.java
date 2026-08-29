@@ -23,5 +23,6 @@ public class ModModelProvieder extends FabricModelProvider {
         itemModelGenerators.generateFlatItem(ModItems.DIFFERENTIAL, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.INTEGRAL, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.ESSENTIAL, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.DIFF_SWORD, ModelTemplates.FLAT_HANDHELD_ITEM);
     }
 }
