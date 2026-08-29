@@ -7,14 +7,22 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.message.v1.ServerMessageEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.phys.Vec3;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+
 
 import java.util.HashMap;
 import java.util.Map;
@@ -50,7 +58,11 @@ public class Calcraft implements ModInitializer {
 			if (frozen) {
 				try {
 					int x = Integer.parseInt(ans);
-					if (x == sol) unfreeze(server);
+					if (x == sol) {
+						unfreeze(server);
+						ServerPlayer player = sender;
+						rewardCorrect(player);
+					}
 				} catch (NumberFormatException e) {
 					holdInPlace(server);
 				}
@@ -128,6 +140,37 @@ public class Calcraft implements ModInitializer {
 				player.teleportTo(pos.x, currentPos.y, pos.z);
 			}
 		}
+	}
+
+	private void rewardCorrect(ServerPlayer player){
+		boolean diffSword = false;
+
+		for (ItemStack stack : player.getInventory().getNonEquipmentItems()){
+			if (stack.getItem() == ModItems.DIFF_SWORD){
+				diffSword = true;
+				boostDamage(stack, 0.1f);
+				break;
+			}
+		}
+
+		if(!diffSword) player.getInventory()
+				.add(new ItemStack(ModItems.DIFFERENTIAL));
+	}
+
+	private void boostDamage(ItemStack sword, float v) {
+		var ex = sword.get(DataComponents.ATTRIBUTE_MODIFIERS);
+		var builder = ex != null
+				? ex.withModifierAdded(
+				Attributes.ATTACK_DAMAGE,
+				new AttributeModifier(
+						Calcraft.id("diff_boost_" + System.nanoTime()),
+						v,
+						AttributeModifier.Operation.ADD_VALUE
+				),
+				EquipmentSlotGroup.MAINHAND
+		) : ItemAttributeModifiers.EMPTY;
+
+		sword.set(DataComponents.ATTRIBUTE_MODIFIERS, builder);
 	}
 
 	public static Identifier id(String path) {
