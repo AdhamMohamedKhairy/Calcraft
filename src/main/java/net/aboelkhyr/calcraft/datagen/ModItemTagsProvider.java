@@ -1,4 +1,4 @@
-package net.aboelkhyr.calcraft.client.datagen;
+package net.aboelkhyr.calcraft.datagen;
 
 import net.aboelkhyr.calcraft.items.ModItems;
 import net.aboelkhyr.calcraft.items.ModTools;

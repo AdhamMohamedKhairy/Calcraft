@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "math",
+  "key": {
+    "D": "calcraft:differential",
+    "E": "calcraft:essential",
+    "I": "calcraft:integral"
+  },
+  "pattern": [
+    " E ",
+    "DED",
+    " I "
+  ],
+  "result": {
+    "id": "calcraft:differential_sword"
+  }
+}

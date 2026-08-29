@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_differential": {
+      "conditions": {
+        "items": [
+          {
+            "items": "calcraft:differential"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "calcraft:essential"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_differential"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "calcraft:essential"
+    ]
+  }
+}
