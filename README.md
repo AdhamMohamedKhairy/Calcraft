@@ -35,4 +35,8 @@ If yes, then it adds 0.1+ damage to it, and if no, then it gives you a different
 ![upgrade](https://cdn.modrinth.com/data/cached_images/594e956b3aecf18bef90722b107d8a66bd2ca2c3.png) <br><br>
 
 Oh, and did I mention that it works as a GUN: <br>
-https://www.youtube.com/watch?v=TusQ1qlwoZA
+https://www.youtube.com/watch?v=TusQ1qlwoZA <br><br>
+
+For setup instructions: https://www.youtube.com/watch?v=q4Y9xPsS8MQ
+
+
