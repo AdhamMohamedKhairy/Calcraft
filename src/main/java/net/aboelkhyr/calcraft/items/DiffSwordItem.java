@@ -26,7 +26,7 @@ import java.util.Optional;
 
 public class DiffSwordItem extends Item {
     private static final double RANGE = 50.0;
-    private static final int COOLDOWN = 40;
+    private static final int COOLDOWN = 10;
 
     public DiffSwordItem(Properties properties){
         super(properties);
@@ -71,7 +71,7 @@ public class DiffSwordItem extends Item {
 
         Entity entity = findEntityHit(serverLevel, player, start, travelEnd);
         if (entity instanceof LivingEntity living){
-            living.hurt(serverLevel.damageSources().playerAttack(player), 8.0F);
+            living.hurt(serverLevel.damageSources().playerAttack(player), 10.0F);
             travelEnd = entity.position();
         }
         trail(serverLevel, start, end);
